@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thiệp tốt nghiệp ✨</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #1e1e2f;
+      color: white;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .message-box {
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      max-width: 90%;
+      transition: opacity 1s;
+    }
+
+    .typing-text {
+      font-size: 1.6em;
+      white-space: pre-wrap;
+      border-right: 2px solid rgba(255,255,255,0.7);
+      overflow: hidden;
+      display: inline-block;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: rgba(255,255,255,0.7); }
+    }
+
+    .rain {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .drop {
+      position: absolute;
+      bottom: 100%;
+      width: 2px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.3);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    #myImage {
+      margin-top: 30px;
+      max-width: 400px;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity 2s;
+      display: none;
+      z-index: 10;
+    }
+
+    /* Hiệu ứng zoom – nhấp nháy ảnh */
+    @keyframes pulseZoom {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .zoom-pulse {
+      animation: pulseZoom 1.8s ease-in-out infinite;
+    }
+
+    audio {
+      position: absolute;
+      bottom: 20px;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="message-box" id="msgBox">
+    <div id="text" class="typing-text"></div>
+  </div>
+
+  <img id="myImage" src="https://i.pinimg.com/1200x/ac/2f/a8/ac2fa84486a900bd0244cf58e0c52f6c.jpg" alt="Ảnh tốt nghiệp" />
+
+  <div class="rain" id="rain"></div>
+
+  <audio autoplay loop>
+    <source src="https://www.youtube.com/watch?v=PsVEpKthrcg&list=RDPsVEpKthrcg&start_radio=1" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Hiệu ứng mưa
+    const rain = document.getElementById("rain");
+    const drops = 120;
+
+    for (let i = 0; i < drops; i++) {
+      let drop = document.createElement("div");
+      drop.classList.add("drop");
+      drop.style.left = Math.random() * 100 + "vw";
+      drop.style.animationDuration = (Math.random() * 0.5 + 0.7) + "s";
+      drop.style.animationDelay = Math.random() * 5 + "s";
+      rain.appendChild(drop);
+    }
+
+    // Hiệu ứng gõ chữ và ảnh hiện ra
+    const content = `🎓 Gửi đến các bạn iu của tớ...,\n\n📅 9/8 là ngày đặc biệt đánh dấu sự trưởng thành\n\n✨ Rất mong các bạn có mặt để chia sẻ khoảnh khắc ý nghĩa này của tớ nha!!!\n\n💖 Iu các bạn nhiều lắm!!!`;
+    const textEl = document.getElementById("text");
+    const imageEl = document.getElementById("myImage");
+    const msgBox = document.getElementById("msgBox");
+    let index = 0;
+
+    function typeChar() {
+      if (index < content.length) {
+        textEl.textContent += content.charAt(index);
+        index++;
+        setTimeout(typeChar, 50); // tốc độ đánh máy
+      } else {
+        // Ẩn chữ, hiện ảnh + hiệu ứng zoom nhấp nháy
+        msgBox.style.opacity = 0;
+        setTimeout(() => {
+          msgBox.style.display = "none";
+          imageEl.style.display = "block";
+          imageEl.style.opacity = 1;
+          imageEl.classList.add("zoom-pulse");
+        }, 1000);
+      }
+    }
+
+    typeChar();
+  </script>
+</body>
+</html>
